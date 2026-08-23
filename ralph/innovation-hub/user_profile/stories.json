@@ -1,0 +1,103 @@
+{
+  "phase": "user_profile",
+  "prd": "ralph/user_profile/PRD.md",
+  "note": "Scoped to a MOCK Entra ID sign-in flow for local testing only. Real Microsoft Graph integration and department-on-posts snapshotting remain PRD-only (blocked on a real Entra App Registration) — but profile pages (UP-007/UP-008) only need the mock identity data already built, so they're in scope here too.",
+  "stories": [
+    {
+      "id": "UP-001",
+      "title": "Mock sign-in gate",
+      "as_a": "Employee",
+      "i_want": "to see a sign-in screen before I can use the app",
+      "so_that": "the app always knows who is posting, mimicking a real Entra ID login gate",
+      "acceptance_criteria": [
+        "Unauthenticated visitors see the sign-in page instead of the feed",
+        "Sign-in page is clearly labeled as test/mock mode, not real Microsoft branding"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-002",
+      "title": "Choose a test account to sign in",
+      "as_a": "Tester",
+      "i_want": "to pick from a list of preset mock identities (name, department, job title)",
+      "so_that": "I can test the app as different people without a real Entra tenant",
+      "acceptance_criteria": [
+        "Sign-in page lists preset accounts",
+        "Selecting one signs in and reveals the main app"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-003",
+      "title": "Signed-in identity shown in header",
+      "as_a": "Employee",
+      "i_want": "to see my name and department in the app header, with a way to sign out",
+      "so_that": "I always know which identity I'm posting as",
+      "acceptance_criteria": [
+        "Header shows current user's display name and department",
+        "Sign-out control returns to the sign-in page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-004",
+      "title": "New ideas authored with real signed-in identity",
+      "as_a": "Employee",
+      "i_want": "ideas I submit to be authored with my actual signed-in display name, not a generic placeholder",
+      "so_that": "my contributions are correctly attributed",
+      "acceptance_criteria": [
+        "Submitting the New Idea form uses the current signed-in user's display name as author"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-005",
+      "title": "New comments authored with real signed-in identity",
+      "as_a": "Employee",
+      "i_want": "comments and replies I post to be authored with my actual signed-in display name",
+      "so_that": "discussion participants are correctly attributed",
+      "acceptance_criteria": [
+        "Top-level comments and replies use the current signed-in user's display name as author"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-006",
+      "title": "Session persists across reload",
+      "as_a": "Employee",
+      "i_want": "to stay signed in after refreshing the page",
+      "so_that": "I don't have to re-pick my test account constantly while testing",
+      "acceptance_criteria": [
+        "Signed-in identity persists via localStorage across a page reload",
+        "Sign-out clears the persisted identity"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-007",
+      "title": "Author links to a profile page",
+      "as_a": "Employee",
+      "i_want": "to click an author's name on an idea card, detail page, or comment",
+      "so_that": "I can see who they are and what else they've contributed",
+      "acceptance_criteria": [
+        "Author name on idea cards, idea detail, and comments is a clickable link",
+        "Links to /u/:id using the mock account's id (works for the 4 preset mock accounts; unknown/legacy author strings show a simple not-found state)"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-008",
+      "title": "Profile page",
+      "as_a": "Employee",
+      "i_want": "a page showing a person's display name, department, job title, their ideas, and their comments",
+      "so_that": "I can see someone's activity and background in one place, like a Reddit user profile",
+      "acceptance_criteria": [
+        "/u/:id shows display name, department, job title, and an initials avatar",
+        "Lists ideas authored by them (reusing IdeaCard)",
+        "Lists comments authored by them, each linking back to its parent idea",
+        "Shows simple stats: idea count, total votes received across their ideas, comment count"
+      ],
+      "status": "done"
+    }
+  ]
+}

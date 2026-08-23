@@ -1,0 +1,143 @@
+{
+  "phase": "init_front",
+  "prd": "ralph/session-hub/init_front/PRD.md",
+  "note": "Foundation of SOCAR Tech Session Hub: mock sign-in (4 accounts, 1 moderator), weekly Monday/10:00/Chill Room cadence, moderation page, single-current-session home redirect. Session/participation feature details in ralph/session-hub/session_participation.",
+  "stories": [
+    {
+      "id": "SH-001",
+      "title": "Mock sign-in gate",
+      "as_a": "Employee",
+      "i_want": "to see a sign-in screen before I can use the app",
+      "so_that": "every session is attributed to a real identity",
+      "acceptance_criteria": [
+        "Unauthenticated visitors see the sign-in page instead of the app",
+        "Sign-in page is clearly labeled as test/mock mode"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-002",
+      "title": "Choose one of four accounts to sign in",
+      "as_a": "Tester",
+      "i_want": "to pick from a list of preset mock identities",
+      "so_that": "I can test the app as different people, including the one moderator",
+      "acceptance_criteria": [
+        "Sign-in page lists all 4 mock accounts (Vugar Eyvazov, Firuz Musayev, Nariman Nehmedov, Farman Farmanov)",
+        "Vugar Eyvazov is visually marked as Moderator",
+        "Selecting an account signs in and reveals the app"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-003",
+      "title": "Signed-in identity shown in header, with sign-out",
+      "as_a": "Employee",
+      "i_want": "to see my name in the app header and be able to sign out",
+      "so_that": "I always know I'm acting under my own identity",
+      "acceptance_criteria": [
+        "Header user menu shows current user's display name and department",
+        "Sign-out returns to the sign-in page and clears the persisted identity"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-004",
+      "title": "Session persists across reload",
+      "as_a": "Employee",
+      "i_want": "to stay signed in after refreshing the page",
+      "so_that": "I don't have to re-sign-in constantly",
+      "acceptance_criteria": [
+        "Signed-in identity persists via localStorage (by user id) across a page reload",
+        "Sign-out clears the persisted identity"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-005",
+      "title": "Home redirects to the current session",
+      "as_a": "Employee",
+      "i_want": "to land directly on the description of this week's Show & Tell session when I open the app",
+      "so_that": "I don't have to click through a feed to see what's happening",
+      "acceptance_criteria": [
+        "/ redirects to /session/:id of the soonest upcoming, non-cancelled session",
+        "If no session is scheduled, an empty state is shown instead of a redirect"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-006",
+      "title": "Moderation page is moderator-only",
+      "as_a": "Employee (non-moderator)",
+      "i_want": "to be blocked from the moderation page",
+      "so_that": "only the moderator manages sessions",
+      "acceptance_criteria": [
+        "Non-moderators visiting /moderation see a forbidden message, not the management UI",
+        "The Moderation nav button is hidden for non-moderators"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-007",
+      "title": "Register a session with editable defaults",
+      "as_a": "Moderator",
+      "i_want": "to register this week's session with date/time/location pre-filled to next Monday/10:00/Chill Room, editable if needed",
+      "so_that": "registering the common case is one click, but exceptions are still possible",
+      "acceptance_criteria": [
+        "Date/time/location fields default to next Monday, 10:00, Chill Room",
+        "Submitting without changing anything registers the session",
+        "Editing the fields before submitting uses the edited values",
+        "A confirmation banner confirms HR/staff were notified"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-008",
+      "title": "Stop (cancel) an upcoming session",
+      "as_a": "Moderator",
+      "i_want": "to mark an upcoming session as cancelled",
+      "so_that": "I can call off a week's session without deleting its record",
+      "acceptance_criteria": [
+        "Stop action on an upcoming session sets it to cancelled",
+        "A cancelled session shows a Cancelled tag instead of the Stop action"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-009",
+      "title": "Delete an upcoming session",
+      "as_a": "Moderator",
+      "i_want": "to permanently delete an upcoming session and its presenters",
+      "so_that": "I can remove a session registered by mistake",
+      "acceptance_criteria": [
+        "Delete removes the session and cascades to delete its participations",
+        "Deleted sessions no longer appear in the moderation list"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-010",
+      "title": "See the last session and enter it",
+      "as_a": "Moderator",
+      "i_want": "to see the most recent past session's date and open it",
+      "so_that": "I can review who presented without a full historical log",
+      "acceptance_criteria": [
+        "Moderation page shows a Last Session card with the date, linking to its detail page",
+        "The Last Session card also lists presenter names directly, without requiring a click",
+        "Opening it shows the full session detail including its presenters"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SH-011",
+      "title": "See presenter names on upcoming sessions without clicking in",
+      "as_a": "Moderator",
+      "i_want": "to see who's presenting on each upcoming session directly in the moderation list",
+      "so_that": "I know exactly who's participating, in both the current and past session, without extra clicks",
+      "acceptance_criteria": [
+        "Each upcoming session in the moderation list shows the names of everyone presenting (not just a count)",
+        "A session with no presenters yet shows 'No one presenting yet'"
+      ],
+      "status": "done"
+    }
+  ]
+}

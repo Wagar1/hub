@@ -1,0 +1,70 @@
+{
+  "phase": "session_participation",
+  "prd": "ralph/session-hub/session_participation/PRD.md",
+  "note": "Presenting, withdrawing, and editing a presentation slot on a session. Depends on ralph/session-hub/init_front for the moderator role and session lifecycle.",
+  "stories": [
+    {
+      "id": "SP-001",
+      "title": "Present at a session",
+      "as_a": "Employee",
+      "i_want": "to submit a title and description to present at the current session",
+      "so_that": "I can sign up for a 10-minute Show & Tell slot",
+      "acceptance_criteria": [
+        "Present form requires title and description",
+        "Submitting adds me to the presenter list with a fixed 10-minute duration",
+        "A confirmation message appears after presenting",
+        "Example: Nariman Nehmedov presenting 'GitLab CI/CD' on session-3 (see PRD section 6)"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SP-002",
+      "title": "Presenter list visible to everyone",
+      "as_a": "Employee or moderator",
+      "i_want": "to see everyone presenting at a session, with their title, description, presenter, department, and duration",
+      "so_that": "I know the full lineup before attending",
+      "acceptance_criteria": [
+        "Session detail page shows a presenter count heading and a full list, not just a count",
+        "Each entry shows title, presenter name, department, duration, and description"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SP-003",
+      "title": "Withdraw from a session",
+      "as_a": "Presenter",
+      "i_want": "to remove my own presentation from a session",
+      "so_that": "I can back out if my plans change",
+      "acceptance_criteria": [
+        "Withdraw action only appears on the signed-in user's own entry",
+        "Withdrawing requires a confirm step",
+        "After withdrawing, the user can present again"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SP-004",
+      "title": "Edit my own presentation",
+      "as_a": "Presenter",
+      "i_want": "to edit my title and description after presenting",
+      "so_that": "I can fix or update my slot without withdrawing and re-presenting",
+      "acceptance_criteria": [
+        "Edit action only appears on the signed-in user's own entry",
+        "Edit opens an inline form pre-filled with the current title/description",
+        "Save updates the entry in place; Cancel discards the edit"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "SP-005",
+      "title": "One active presentation per user per session",
+      "as_a": "Employee",
+      "i_want": "the present form to be replaced by my existing entry once I've signed up",
+      "so_that": "I can't accidentally double-book myself in the same session",
+      "acceptance_criteria": [
+        "Once presenting, the present form is replaced by a status message pointing at Edit/Withdraw above"
+      ],
+      "status": "done"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.rich-text-content img,
+.rich-text-editor img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.rich-text-content table,
+.rich-text-editor table {
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.rich-text-content th,
+.rich-text-content td,
+.rich-text-editor th,
+.rich-text-editor td {
+  border: 1px solid #d9d9d9;
+  padding: 6px 10px;
+}
+
+.rich-text-content code,
+.rich-text-editor code {
+  background: #f5f5f5;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.rich-text-content pre,
+.rich-text-editor pre,
+.rich-text-content code.code-block,
+.rich-text-editor code.code-block {
+  display: block;
+  background: #f5f5f5;
+  border-radius: 6px;
+  padding: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.rich-text-content pre code,
+.rich-text-editor pre code {
+  background: none;
+  padding: 0;
+}
+
+.rich-text-content blockquote,
+.rich-text-editor blockquote {
+  border-left: 3px solid #d9d9d9;
+  margin: 8px 0;
+  padding-left: 12px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.rich-text-editor:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}

@@ -1,0 +1,192 @@
+{
+  "phase": "category_hubs",
+  "prd": "ralph/category_hubs/PRD.md",
+  "stories": [
+    {
+      "id": "CH-001",
+      "title": "Category field on Idea",
+      "as_a": "Employee",
+      "i_want": "every idea to belong to exactly one category from a fixed list",
+      "so_that": "ideas can be organized into theme-based hubs like Reddit communities",
+      "acceptance_criteria": [
+        "Idea type has a required category field (automation | cost_savings | digitalization | culture)",
+        "Both existing seed ideas are assigned to 'digitalization'"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-002",
+      "title": "Category badge on cards and detail",
+      "as_a": "Employee",
+      "i_want": "to see which category an idea belongs to on its card and detail page",
+      "so_that": "I know which hub it lives in without guessing",
+      "acceptance_criteria": [
+        "Category shown prominently on idea cards and detail page, visually distinct from tags",
+        "Clicking the category badge navigates to that category's hub page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-003",
+      "title": "Category hub page",
+      "as_a": "Employee",
+      "i_want": "a page showing only ideas from one category",
+      "so_that": "I can browse a specific theme like I'd browse a subreddit",
+      "acceptance_criteria": [
+        "/c/:category route shows the feed filtered to that category only",
+        "Hub page shows the category name as a heading",
+        "Existing sort (New/Top/Most Discussed) and tag filter still work within a hub page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-004",
+      "title": "Category discovery page",
+      "as_a": "Employee",
+      "i_want": "a page listing every category with idea counts and a search box",
+      "so_that": "I can find hubs I don't already know about, especially as the list grows",
+      "acceptance_criteria": [
+        "/categories page lists every category with its idea count",
+        "Search/filter box narrows the list by name",
+        "Each row has an inline join/leave control",
+        "Each row links to that category's hub page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-005",
+      "title": "All feed",
+      "as_a": "Employee",
+      "i_want": "a feed showing ideas from every category combined, regardless of my subscriptions",
+      "so_that": "I can browse everything at once, like Reddit's r/all",
+      "acceptance_criteria": [
+        "/all route shows ideas from every category combined"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-006",
+      "title": "Left sidebar category navigation",
+      "as_a": "Employee",
+      "i_want": "a persistent left sidebar listing categories with join/leave and the active hub highlighted",
+      "so_that": "I can switch hubs quickly without visiting the discovery page every time",
+      "acceptance_criteria": [
+        "Persistent left Sider added to the app shell, listing all categories",
+        "Inline join/leave control per category in the sidebar",
+        "Currently active hub is visually highlighted"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-007",
+      "title": "Category selector on New Idea form",
+      "as_a": "Employee",
+      "i_want": "to choose a category when submitting a new idea",
+      "so_that": "my idea lands in the right hub",
+      "acceptance_criteria": [
+        "Category selector added to the create-idea form, required, no default value (forces an explicit choice)",
+        "Form validates that a category is selected before submit"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-008",
+      "title": "Right sidebar tag browser",
+      "as_a": "Employee",
+      "i_want": "a persistent right sidebar listing all tags in use, searchable",
+      "so_that": "I can filter by a cross-cutting tag without hunting for it on a card",
+      "acceptance_criteria": [
+        "Persistent right sidebar lists all tags currently in use across ideas",
+        "Search/filter box narrows the tag list",
+        "Clicking a tag applies the existing tag filter to the current feed"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-009",
+      "title": "Category subscriptions",
+      "as_a": "Employee",
+      "i_want": "to subscribe/unsubscribe to a category and have that choice remembered",
+      "so_that": "I can curate which hubs show up in my personal feed",
+      "acceptance_criteria": [
+        "Subscribe/unsubscribe toggle on each category hub page",
+        "Subscribed categories are visually marked in the discovery page and left sidebar",
+        "Subscription state persists across reloads via localStorage"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-010",
+      "title": "Home feed = subscribed categories combined",
+      "as_a": "Employee",
+      "i_want": "my home feed to show only ideas from categories I've subscribed to, with an explicit way to see everything",
+      "so_that": "my default view matches what I actually care about, like Reddit's Home vs All",
+      "acceptance_criteria": [
+        "/ shows ideas only from subscribed categories, combined into one feed",
+        "If there are zero subscriptions, / falls back to showing all categories instead of an empty page",
+        "An explicit All link/toggle is available to reach /all"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-011",
+      "title": "Create a new category",
+      "as_a": "Employee",
+      "i_want": "to create a new category with a name, description, and visibility choice",
+      "so_that": "I can start a hub for a topic that doesn't fit the existing categories",
+      "acceptance_criteria": [
+        "\"Yeni kateqoriya\" action opens a modal with name, description, and Public/Restricted/Private visibility (informational only, not enforced)",
+        "Submitting creates the category, persists it, and navigates to its hub page",
+        "New category appears in the sidebar, discovery page, and create-idea selector immediately"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-012",
+      "title": "Only-joined filter on manage categories page",
+      "as_a": "Employee",
+      "i_want": "to filter the manage-categories list to just the ones I've joined",
+      "so_that": "I can quickly see and manage my own subscriptions without scrolling past everything else",
+      "acceptance_criteria": [
+        "Checkbox on /categories filters the list to subscribed categories only",
+        "Checked by default"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-013",
+      "title": "Digitalization subscribed by default for everyone",
+      "as_a": "Employee",
+      "i_want": "to already be subscribed to Digitalization when I first use the app",
+      "so_that": "my home feed isn't empty on day one",
+      "acceptance_criteria": [
+        "Digitalization is included in every browser's subscriptions, including ones with pre-existing stored state from earlier testing"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-014",
+      "title": "Header search (decorative)",
+      "as_a": "Employee",
+      "i_want": "a search bar in the header that opens a panel with trending categories",
+      "so_that": "the header feels complete even though full-text search isn't built yet",
+      "acceptance_criteria": [
+        "Focusing the header search input opens a panel listing trending categories by idea count",
+        "Clicking a trending category navigates to its hub page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "CH-015",
+      "title": "Populyar (Popular) nav link",
+      "as_a": "Employee",
+      "i_want": "a shortcut to see the most-voted ideas across all categories",
+      "so_that": "I can catch up on what's popular without manually sorting",
+      "acceptance_criteria": [
+        "Sidebar has a Populyar link to /all pre-sorted by votes",
+        "IdeaListPage honors an initial ?sort= query param"
+      ],
+      "status": "done"
+    }
+  ]
+}

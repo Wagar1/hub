@@ -1,0 +1,71 @@
+import type { Participation, Session } from '../types/session'
+
+export const mockSessions: Session[] = [
+  {
+    id: 'session-1',
+    title: 'Claude AI: An Introduction',
+    description: "An introduction to Claude AI and how it's being used across the team.",
+    date: '2026-06-10',
+    time: '10:00',
+    location: 'Chill Room',
+    status: 'scheduled',
+    createdBy: 'u1',
+    createdAt: '2026-05-20T09:00:00.000Z',
+  },
+  {
+    id: 'session-2',
+    title: 'Q2 Retrospective Session',
+    description: 'A look back at everything the Digital Product Development team delivered in Q2.',
+    date: '2026-07-15',
+    time: '10:00',
+    location: 'Chill Room',
+    status: 'scheduled',
+    createdBy: 'u1',
+    createdAt: '2026-07-10T09:00:00.000Z',
+  },
+  {
+    id: 'session-3',
+    title: 'Weekly Show & Tell',
+    description: "This week's Show & Tell — anyone can subscribe to present a 10 minute slot.",
+    date: '2026-09-07',
+    time: '10:00',
+    location: 'Chill Room',
+    status: 'scheduled',
+    createdBy: 'u1',
+    createdAt: '2026-08-20T09:00:00.000Z',
+  },
+]
+
+export const mockParticipations: Participation[] = [
+  {
+    id: 'participation-1',
+    sessionId: 'session-1',
+    presenterId: 'u1',
+    presenter: 'Vugar Eyvazov',
+    department: 'Digital Product Development',
+    title: 'Claude AI: An Introduction',
+    description: "An introduction to Claude AI and how it's being used across the team.",
+    durationMinutes: 10,
+    createdAt: '2026-05-21T09:00:00.000Z',
+  },
+  {
+    id: 'participation-2',
+    sessionId: 'session-2',
+    presenterId: 'u1',
+    presenter: 'Vugar Eyvazov',
+    department: 'Digital Product Development',
+    durationMinutes: 10,
+    createdAt: '2026-07-11T09:00:00.000Z',
+  },
+  {
+    id: 'participation-3',
+    sessionId: 'session-3',
+    presenterId: 'u3',
+    presenter: 'Nariman Nehmedov',
+    department: 'Digital Product Development',
+    title: 'GitLab CI/CD',
+    description: 'A walkthrough of our GitLab CI/CD pipeline setup and what changed for everyday development.',
+    durationMinutes: 10,
+    createdAt: '2026-08-21T09:00:00.000Z',
+  },
+]

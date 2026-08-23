@@ -1,0 +1,57 @@
+{
+  "phase": "gamification",
+  "prd": "ralph/gamification/PRD.md",
+  "note": "İlk Səs (first vote) badge from the PRD draft was dropped — votes aren't attributed to a specific user in the data model (voteIdea/voteComment just increment a shared counter), so 'did this person vote' can't be computed. Category-subscription-based badges reflect the browser's subscriptions, not a specific person's, per the existing category_hubs subscription limitation.",
+  "stories": [
+    {
+      "id": "GM-001",
+      "title": "Badge catalog and computation",
+      "as_a": "Developer",
+      "i_want": "a code-defined badge catalog and a pure function that computes unlocked/locked state and progress from a person's ideas/comments/subscriptions",
+      "so_that": "badges are derived data, not a separate source of truth to keep in sync",
+      "acceptance_criteria": [
+        "Badge groups: Başlanğıc, Töhfə, Müzakirə, Tanınma, İcma Qurucusu",
+        "Progressive badges (Töhfə/Müzakirə/Tanınma) report current progress toward their threshold when locked"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "GM-002",
+      "title": "Achievements section on profile page",
+      "as_a": "Employee",
+      "i_want": "to see badge groups on any profile page, each showing X/Y unlocked",
+      "so_that": "I can see my own and colleagues' recognition at a glance",
+      "acceptance_criteria": [
+        "Achievements section renders below ideas/comments on /u/:id",
+        "Each group header shows \"X / Y unlocked\"",
+        "Unlocked badges show in color with an unlock context; locked badges are visibly greyed out",
+        "A locked progressive badge shows its current progress (e.g. \"3/5\")"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "GM-003",
+      "title": "Track category creator",
+      "as_a": "Developer",
+      "i_want": "a category to record which display name created it",
+      "so_that": "the Kateqoriya Yaradıcısı badge can be computed",
+      "acceptance_criteria": [
+        "Categories created via the create-category modal store the signed-in user's display name",
+        "Built-in seed categories have no creator (badge doesn't unlock from them)"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "GM-004",
+      "title": "Achievements entry in the user menu",
+      "as_a": "Employee",
+      "i_want": "an \"Achievements\" item in my avatar dropdown showing how many I've unlocked",
+      "so_that": "I have a quick, discoverable link to my own recognition",
+      "acceptance_criteria": [
+        "User menu shows an Achievements item with an unlocked count (e.g. \"9 unlocked\")",
+        "Clicking it opens the signed-in user's own profile page"
+      ],
+      "status": "done"
+    }
+  ]
+}

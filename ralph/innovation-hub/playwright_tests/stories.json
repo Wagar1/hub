@@ -1,0 +1,250 @@
+{
+  "phase": "playwright_tests",
+  "prd": "ralph/playwright_tests/PRD.md",
+  "depends_on": "ralph/init_front",
+  "stories": [
+    {
+      "id": "PW-001",
+      "title": "E2E: idea feed renders",
+      "as_a": "Developer",
+      "i_want": "an automated browser test that loads the feed page and asserts idea items render with title, author, tags, votes, comment count",
+      "so_that": "I know the feed actually works for real users, not just in isolated unit tests",
+      "covers_story": "IF-001",
+      "status": "done"
+    },
+    {
+      "id": "PW-002",
+      "title": "E2E: feed sorting works",
+      "as_a": "Developer",
+      "i_want": "a test that switches between New / Top / Most Discussed and asserts the order changes correctly",
+      "so_that": "sorting regressions are caught automatically",
+      "covers_story": "IF-002",
+      "status": "done"
+    },
+    {
+      "id": "PW-003",
+      "title": "E2E: feed tag filter works",
+      "as_a": "Developer",
+      "i_want": "a test that selects a tag filter and asserts only matching ideas remain visible",
+      "so_that": "filter regressions are caught automatically",
+      "covers_story": "IF-003",
+      "status": "done"
+    },
+    {
+      "id": "PW-004",
+      "title": "E2E: idea detail page loads",
+      "as_a": "Developer",
+      "i_want": "a test that opens an idea and asserts full description, author, tags, and status are visible",
+      "so_that": "detail page regressions are caught automatically",
+      "covers_story": "IF-004",
+      "status": "done"
+    },
+    {
+      "id": "PW-005",
+      "title": "E2E: voting on an idea updates count",
+      "as_a": "Developer",
+      "i_want": "a test that clicks upvote/downvote and asserts the displayed vote count changes",
+      "so_that": "voting regressions are caught automatically",
+      "covers_story": "IF-005",
+      "status": "done"
+    },
+    {
+      "id": "PW-006",
+      "title": "E2E: nested comments render correctly",
+      "as_a": "Developer",
+      "i_want": "a test that asserts a reply renders nested under its parent comment",
+      "so_that": "thread-structure regressions are caught automatically",
+      "covers_story": "IF-006",
+      "status": "done"
+    },
+    {
+      "id": "PW-007",
+      "title": "E2E: submitting a new idea adds it to the feed",
+      "as_a": "Developer",
+      "i_want": "a test that fills the create-idea form, submits, and asserts the new idea appears in the feed",
+      "so_that": "the create flow is verified end-to-end",
+      "covers_story": "IF-007",
+      "status": "done"
+    },
+    {
+      "id": "PW-008",
+      "title": "E2E: adding a top-level comment works",
+      "as_a": "Developer",
+      "i_want": "a test that submits a comment and asserts it appears in the thread",
+      "so_that": "comment posting regressions are caught automatically",
+      "covers_story": "IF-008",
+      "status": "done"
+    },
+    {
+      "id": "PW-009",
+      "title": "E2E: replying to a comment nests correctly",
+      "as_a": "Developer",
+      "i_want": "a test that replies to a specific comment and asserts it's nested under it",
+      "so_that": "reply regressions are caught automatically",
+      "covers_story": "IF-009",
+      "status": "done"
+    },
+    {
+      "id": "PW-010",
+      "title": "E2E: voting on a comment updates count",
+      "as_a": "Developer",
+      "i_want": "a test that votes on a comment and asserts its vote count changes",
+      "so_that": "comment-vote regressions are caught automatically",
+      "covers_story": "IF-010",
+      "status": "done"
+    },
+    {
+      "id": "PW-011",
+      "title": "E2E: tag chips filter the feed",
+      "as_a": "Developer",
+      "i_want": "a test that clicks a tag chip on an idea and asserts the feed filters to that tag",
+      "so_that": "tag-chip navigation regressions are caught automatically",
+      "covers_story": "IF-011",
+      "status": "done"
+    },
+    {
+      "id": "PW-012",
+      "title": "E2E: status badge displays correctly",
+      "as_a": "Developer",
+      "i_want": "a test that asserts each status value renders its own badge/color on feed and detail views",
+      "so_that": "status-display regressions are caught automatically",
+      "covers_story": "IF-012",
+      "status": "done"
+    },
+    {
+      "id": "PW-013",
+      "title": "E2E: unauthenticated visitor sees sign-in gate",
+      "as_a": "Developer",
+      "i_want": "a test that loads the app signed out and asserts the mock sign-in page shows instead of the feed",
+      "so_that": "the auth gate is verified end-to-end",
+      "covers_story": "UP-001",
+      "status": "done"
+    },
+    {
+      "id": "PW-014",
+      "title": "E2E: choosing a test account signs in",
+      "as_a": "Developer",
+      "i_want": "a test that selects a preset account and asserts the feed becomes visible",
+      "so_that": "the sign-in flow is verified end-to-end",
+      "covers_story": "UP-002",
+      "status": "done"
+    },
+    {
+      "id": "PW-015",
+      "title": "E2E: header shows identity, sign-out returns to gate",
+      "as_a": "Developer",
+      "i_want": "a test that asserts the header shows the signed-in name/department and that signing out returns to the sign-in gate",
+      "so_that": "identity display and sign-out are verified end-to-end",
+      "covers_story": "UP-003",
+      "status": "done"
+    },
+    {
+      "id": "PW-016",
+      "title": "E2E: new idea authored with signed-in identity",
+      "as_a": "Developer",
+      "i_want": "a test that signs in as a specific account, submits a new idea, and asserts it's attributed to that account's real name",
+      "so_that": "author attribution is verified end-to-end",
+      "covers_story": "UP-004",
+      "status": "done"
+    },
+    {
+      "id": "PW-017",
+      "title": "E2E: new comment authored with signed-in identity",
+      "as_a": "Developer",
+      "i_want": "a test that signs in as a specific account, submits a comment, and asserts it's attributed to that account's real name",
+      "so_that": "comment attribution is verified end-to-end",
+      "covers_story": "UP-005",
+      "status": "done"
+    },
+    {
+      "id": "PW-018",
+      "title": "E2E: session persists across reload",
+      "as_a": "Developer",
+      "i_want": "a test that signs in, reloads the page, and asserts the identity is still signed in",
+      "so_that": "session persistence is verified end-to-end",
+      "covers_story": "UP-006",
+      "status": "done"
+    },
+    {
+      "id": "PW-019",
+      "title": "E2E: clicking an author navigates to their profile",
+      "as_a": "Developer",
+      "i_want": "a test that clicks an author link and asserts the profile page loads with their name",
+      "so_that": "author navigation is verified end-to-end",
+      "covers_story": "UP-007",
+      "status": "done"
+    },
+    {
+      "id": "PW-020",
+      "title": "E2E: profile page shows identity and activity",
+      "as_a": "Developer",
+      "i_want": "a test that visits a profile page and asserts name, corporate info, their ideas, and stats are shown",
+      "so_that": "profile content is verified end-to-end",
+      "covers_story": "UP-008",
+      "status": "done"
+    },
+    {
+      "id": "PW-021",
+      "title": "E2E: unknown profile id shows not-found",
+      "as_a": "Developer",
+      "i_want": "a test that visits an unknown /u/:id and asserts a not-found state renders instead of a crash",
+      "so_that": "the profile page's error path is verified end-to-end",
+      "covers_story": "UP-008",
+      "status": "done"
+    },
+    {
+      "id": "PW-022",
+      "title": "E2E: category badge navigates to hub page",
+      "as_a": "Developer",
+      "i_want": "a test that clicks a category badge and asserts the matching hub page loads",
+      "so_that": "category navigation is verified end-to-end",
+      "covers_story": "CH-002",
+      "status": "done"
+    },
+    {
+      "id": "PW-023",
+      "title": "E2E: hub page filters to one category",
+      "as_a": "Developer",
+      "i_want": "a test that creates ideas in different categories and asserts each hub page only shows its own",
+      "so_that": "category filtering is verified end-to-end",
+      "covers_story": "CH-003",
+      "status": "done"
+    },
+    {
+      "id": "PW-024",
+      "title": "E2E: all feed combines every category",
+      "as_a": "Developer",
+      "i_want": "a test that asserts /all shows ideas from multiple categories together",
+      "so_that": "the all-feed view is verified end-to-end",
+      "covers_story": "CH-005",
+      "status": "done"
+    },
+    {
+      "id": "PW-025",
+      "title": "E2E: subscribe toggle on hub page",
+      "as_a": "Developer",
+      "i_want": "a test that toggles subscribe/unsubscribe on a hub page and asserts the button label updates both ways",
+      "so_that": "the subscription toggle is verified end-to-end",
+      "covers_story": "CH-009",
+      "status": "done"
+    },
+    {
+      "id": "PW-026",
+      "title": "E2E: home feed narrows to subscribed categories",
+      "as_a": "Developer",
+      "i_want": "a test that subscribes to one category and asserts the home feed shows only that category's ideas",
+      "so_that": "the Home/All split is verified end-to-end",
+      "covers_story": "CH-010",
+      "status": "done"
+    },
+    {
+      "id": "PW-027",
+      "title": "E2E: user avatar menu shows identity and signs out",
+      "as_a": "Developer",
+      "i_want": "a test that opens the avatar dropdown and asserts identity is shown and sign-out works",
+      "so_that": "the header user menu is verified end-to-end",
+      "covers_story": "UP-003",
+      "status": "done"
+    }
+  ]
+}

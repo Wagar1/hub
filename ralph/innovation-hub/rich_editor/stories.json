@@ -1,0 +1,53 @@
+{
+  "phase": "rich_editor",
+  "prd": "ralph/rich_editor/PRD.md",
+  "stories": [
+    {
+      "id": "RE-001",
+      "title": "Formatting toolbar on New Idea form",
+      "as_a": "Employee",
+      "i_want": "toolbar buttons for bold, italic, strikethrough, inline code, code block, lists, quote, and link",
+      "so_that": "I can format my idea description without knowing Markdown syntax by heart",
+      "acceptance_criteria": [
+        "Each toolbar button inserts/wraps the correct markdown syntax around the current selection or cursor",
+        "Link button prompts for a URL and wraps the selected text as a markdown link"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "RE-002",
+      "title": "Insert a table",
+      "as_a": "Employee",
+      "i_want": "a toolbar button that inserts a starter table",
+      "so_that": "I can present structured/comparison data in my idea without hand-writing markdown table syntax",
+      "acceptance_criteria": [
+        "Table button inserts a valid markdown table skeleton at the cursor"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "RE-003",
+      "title": "Insert an image",
+      "as_a": "Employee",
+      "i_want": "to attach an image to my idea from a file picker",
+      "so_that": "I can illustrate my idea with a screenshot or diagram",
+      "acceptance_criteria": [
+        "Image toolbar button opens a file picker restricted to image types",
+        "Selected image is embedded as a markdown image referencing a data URL"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "RE-004",
+      "title": "Idea detail renders formatted content",
+      "as_a": "Employee",
+      "i_want": "the idea detail page to show my formatting (bold, lists, tables, code blocks, images) rendered properly",
+      "so_that": "readers see a nicely formatted post, not raw markdown symbols",
+      "acceptance_criteria": [
+        "Detail page renders description as Markdown (GFM: tables, strikethrough included)",
+        "Existing plain-text seed idea descriptions still render correctly (no regression)"
+      ],
+      "status": "done"
+    }
+  ]
+}

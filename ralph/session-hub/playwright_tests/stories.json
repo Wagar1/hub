@@ -1,0 +1,70 @@
+{
+  "phase": "playwright_tests",
+  "prd": "ralph/session-hub/playwright_tests/PRD.md",
+  "note": "22/22 passing. One story per test file, matching the file list in the PRD's Scope section.",
+  "stories": [
+    {
+      "id": "PW-001",
+      "title": "Auth: sign-in gate, 4-account picker, moderator-only nav, sign-out, persistence",
+      "as_a": "QA",
+      "i_want": "tests covering the full sign-in lifecycle across all 4 mock accounts",
+      "so_that": "SH-001..SH-004 stay verified",
+      "acceptance_criteria": ["test_auth.py covers SH-001, SH-002, SH-003, SH-004"],
+      "status": "done"
+    },
+    {
+      "id": "PW-002",
+      "title": "Home redirects to the current session",
+      "as_a": "QA",
+      "i_want": "a test asserting / redirects to the soonest upcoming session's detail",
+      "so_that": "SH-005 stays verified",
+      "acceptance_criteria": ["test_feed.py covers SH-005"],
+      "status": "done"
+    },
+    {
+      "id": "PW-003",
+      "title": "Moderation: access control, register, stop, delete, last session, presenter visibility",
+      "as_a": "QA",
+      "i_want": "tests covering the full moderation workflow",
+      "so_that": "SH-006..SH-011 stay verified",
+      "acceptance_criteria": ["test_moderation.py covers SH-006, SH-007, SH-008, SH-009, SH-010, SH-011"],
+      "status": "done"
+    },
+    {
+      "id": "PW-004",
+      "title": "Session detail rendering",
+      "as_a": "QA",
+      "i_want": "tests covering Completed/Upcoming/not-found states and the presenter list",
+      "so_that": "SH-005/SP-002 stay verified",
+      "acceptance_criteria": ["test_detail.py covers session status rendering and presenter display"],
+      "status": "done"
+    },
+    {
+      "id": "PW-005",
+      "title": "Present, withdraw, edit a presentation",
+      "as_a": "QA",
+      "i_want": "tests covering the full participation lifecycle",
+      "so_that": "SP-001..SP-005 stay verified",
+      "acceptance_criteria": ["test_participation.py covers SP-001, SP-002, SP-003, SP-004, SP-005"],
+      "status": "done"
+    },
+    {
+      "id": "PW-006",
+      "title": "Profile identity, stats, session lists",
+      "as_a": "QA",
+      "i_want": "tests covering the profile page's left-column content",
+      "so_that": "UP-001/UP-002 stay verified",
+      "acceptance_criteria": ["test_profile.py covers UP-001, UP-002"],
+      "status": "done"
+    },
+    {
+      "id": "PW-007",
+      "title": "Achievements unlock, progress, grouping",
+      "as_a": "QA",
+      "i_want": "tests covering badge state and layout",
+      "so_that": "UP-004/UP-005/UP-006 stay verified",
+      "acceptance_criteria": ["test_achievements.py covers UP-004, UP-005, UP-006"],
+      "status": "done"
+    }
+  ]
+}

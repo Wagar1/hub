@@ -1,0 +1,149 @@
+{
+  "phase": "init_front",
+  "prd": "ralph/init_front/PRD.md",
+  "stories": [
+    {
+      "id": "IF-001",
+      "title": "Browse idea feed",
+      "as_a": "Employee",
+      "i_want": "to see a list of idea posts showing title, author, timestamp, tags, vote count, and comment count",
+      "so_that": "I can quickly scan what ideas already exist",
+      "acceptance_criteria": [
+        "Feed page lists all mock ideas",
+        "Each item shows title, author, timestamp, tags, vote count, comment count"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-002",
+      "title": "Sort idea feed",
+      "as_a": "Employee",
+      "i_want": "to sort the idea feed by New, Top, or Most Discussed",
+      "so_that": "I can find the most recent or most valuable ideas first",
+      "acceptance_criteria": [
+        "Sort control exists with New / Top / Most Discussed options",
+        "Selecting an option reorders the list correctly"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-003",
+      "title": "Filter idea feed by tag",
+      "as_a": "Employee",
+      "i_want": "to filter the idea feed by tag/category",
+      "so_that": "I can focus on ideas relevant to a specific area",
+      "acceptance_criteria": [
+        "Tag filter control is present",
+        "Selecting a tag shows only ideas with that tag"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-004",
+      "title": "View idea detail",
+      "as_a": "Employee",
+      "i_want": "to open an idea and see its full description, author, tags, and status",
+      "so_that": "I can fully understand the idea before commenting or voting",
+      "acceptance_criteria": [
+        "Detail page shows title, full description, author, tags, status"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-005",
+      "title": "Vote on an idea",
+      "as_a": "Employee",
+      "i_want": "to upvote or downvote an idea",
+      "so_that": "I can signal how valuable I think it is",
+      "acceptance_criteria": [
+        "Upvote/downvote control on detail page (and/or feed)",
+        "Vote count updates immediately in local state"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-006",
+      "title": "Read threaded comments",
+      "as_a": "Employee",
+      "i_want": "to see comments on an idea displayed as nested threads",
+      "so_that": "I can follow the discussion and who replied to whom",
+      "acceptance_criteria": [
+        "Comments render in a nested/indented thread structure",
+        "Reply relationships are visually clear"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-007",
+      "title": "Submit a new idea",
+      "as_a": "Employee",
+      "i_want": "to fill out a form with title, description, tags/category, and optional status",
+      "so_that": "I can add my own idea to the board",
+      "acceptance_criteria": [
+        "Form validates required fields (title, description)",
+        "On submit, new idea appears in the feed"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-008",
+      "title": "Add a top-level comment",
+      "as_a": "Employee",
+      "i_want": "to write a comment on an idea",
+      "so_that": "I can contribute feedback or discussion",
+      "acceptance_criteria": [
+        "Comment form on idea detail page",
+        "Submitted comment appears in the thread immediately"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-009",
+      "title": "Reply to a comment",
+      "as_a": "Employee",
+      "i_want": "to reply to a specific comment",
+      "so_that": "I can respond directly within a discussion thread",
+      "acceptance_criteria": [
+        "Reply action available on each comment",
+        "Reply appears nested under the parent comment"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-010",
+      "title": "Vote on a comment",
+      "as_a": "Employee",
+      "i_want": "to upvote or downvote a comment",
+      "so_that": "I can signal agreement or usefulness of a specific reply",
+      "acceptance_criteria": [
+        "Vote control on each comment",
+        "Comment vote count updates immediately"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-011",
+      "title": "See tag chips and filter by them",
+      "as_a": "Employee",
+      "i_want": "to see tag/category chips on each idea and use them as filters",
+      "so_that": "I can navigate ideas by topic",
+      "acceptance_criteria": [
+        "Tag chips shown on feed items and detail page",
+        "Clicking a tag chip filters the feed"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "IF-012",
+      "title": "See idea status badge",
+      "as_a": "Employee",
+      "i_want": "to see a status badge (Proposed / Under Review / In Progress / Rejected / Implemented) on each idea",
+      "so_that": "I know where an idea stands without opening it",
+      "acceptance_criteria": [
+        "Status badge visible on feed item and detail page",
+        "Badge color differs per status value"
+      ],
+      "status": "done"
+    }
+  ]
+}

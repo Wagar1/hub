@@ -1,0 +1,77 @@
+{
+  "phase": "user_profile",
+  "prd": "ralph/session-hub/user_profile/PRD.md",
+  "note": "Profile page (left: identity/stats/sessions, right: sticky achievements sidebar) for the signed-in user. Categories were removed app-wide, so badges are session-count/timing based only.",
+  "stories": [
+    {
+      "id": "UP-001",
+      "title": "Profile shows identity and stats",
+      "as_a": "Employee",
+      "i_want": "to see my display name, initials avatar, role, and session stats",
+      "so_that": "I have a page representing my presence in the app",
+      "acceptance_criteria": [
+        "/profile shows display name, initials avatar, job title, department",
+        "Shows total sessions presented and upcoming count"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-002",
+      "title": "Profile lists my sessions",
+      "as_a": "Employee",
+      "i_want": "to see the sessions I've presented, split into Upcoming and Past",
+      "so_that": "I can review my Show & Tell history",
+      "acceptance_criteria": [
+        "Upcoming and Past sections list sessions the signed-in user has an active participation in",
+        "Each entry reuses SessionCard and links to its detail page"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-003",
+      "title": "Achievements in a right-hand sidebar",
+      "as_a": "Employee",
+      "i_want": "achievements shown in a sticky panel on the right, like a Reddit sidebar",
+      "so_that": "they're visible alongside my session history without scrolling separately",
+      "acceptance_criteria": [
+        "Achievements render in a Card on the right column (Col md=8), sticky while scrolling",
+        "Main profile content (identity, stats, sessions) is in the left column (Col md=16)"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-004",
+      "title": "Achievement badges computed from activity",
+      "as_a": "Employee",
+      "i_want": "to see badges I've unlocked based on my presenting activity",
+      "so_that": "my participation feels recognized",
+      "acceptance_criteria": [
+        "Badges computed via a pure function from Participation[] data",
+        "Unlocked badges are visually distinct from locked ones (data-unlocked attribute + styling)"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-005",
+      "title": "Locked badge progress",
+      "as_a": "Employee",
+      "i_want": "to see how close I am to unlocking a progressive badge",
+      "so_that": "I know what to do to earn it",
+      "acceptance_criteria": [
+        "Locked progressive badges (regular_presenter, show_and_tell_veteran) show current/target progress"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "UP-006",
+      "title": "Achievements grouped on profile",
+      "as_a": "Employee",
+      "i_want": "badges organized by group (Getting Started, Contribution, Recognition)",
+      "so_that": "the achievements panel is easy to scan",
+      "acceptance_criteria": [
+        "Achievements panel renders badges grouped by the 3 groups from the PRD"
+      ],
+      "status": "done"
+    }
+  ]
+}
